@@ -13,9 +13,20 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
 # Amazon Bedrock Model IDs (using inference profiles for on-demand access)
 BEDROCK_MODELS = {
-    # Anthropic Claude Models (using inference profiles)
-    "claude-3-5-sonnet": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+    # Anthropic Claude 4 Models (Latest 2025)
+    "claude-opus-4-1": "anthropic.claude-opus-4-1-20250805-v1:0",
+    "claude-opus-4": "anthropic.claude-opus-4-20250514-v1:0",
+    "claude-sonnet-4": "anthropic.claude-sonnet-4-20250514-v1:0",
+    
+    # Anthropic Claude 3.7 Models
+    "claude-3-7-sonnet": "anthropic.claude-3-7-sonnet-20250219-v1:0",
+    
+    # Anthropic Claude 3.5 Models (using inference profiles)
+    "claude-3-5-sonnet-v2": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "claude-3-5-sonnet": "us.anthropic.claude-3-5-sonnet-20240620-v1:0",
     "claude-3-5-haiku": "us.anthropic.claude-3-5-haiku-20241022-v1:0", 
+    
+    # Anthropic Claude 3 Models (using inference profiles)
     "claude-3-opus": "us.anthropic.claude-3-opus-20240229-v1:0",
     "claude-3-sonnet": "us.anthropic.claude-3-sonnet-20240229-v1:0",
     "claude-3-haiku": "us.anthropic.claude-3-haiku-20240307-v1:0",
@@ -25,19 +36,29 @@ BEDROCK_MODELS = {
     "claude-3-sonnet-legacy": "anthropic.claude-3-sonnet-20240229-v1:0",
     
     # Amazon Nova Models
+    "nova-premier": "amazon.nova-premier-v1:0",
     "nova-pro": "amazon.nova-pro-v1:0",
     "nova-lite": "amazon.nova-lite-v1:0",
     "nova-micro": "amazon.nova-micro-v1:0",
     
     # Amazon Titan Models (widely available)
+    "titan-text-premier": "amazon.titan-text-premier-v1:0",
     "titan-text-express": "amazon.titan-text-express-v1",
     "titan-text-lite": "amazon.titan-text-lite-v1",
     
-    # Meta Llama Models (for completeness)
+    # Meta Llama 4 Models
+    "llama-4-scout-17b": "meta.llama4-scout-17b-instruct-v1:0",
+    "llama-4-maverick-17b": "meta.llama4-maverick-17b-instruct-v1:0",
+    
+    # Meta Llama 3.x Models
+    "llama-3-3-70b": "meta.llama3-3-70b-instruct-v1:0",
     "llama-3-2-90b": "meta.llama3-2-90b-instruct-v1:0",
     "llama-3-2-11b": "meta.llama3-2-11b-instruct-v1:0",
     "llama-3-2-3b": "meta.llama3-2-3b-instruct-v1:0",
     "llama-3-2-1b": "meta.llama3-2-1b-instruct-v1:0",
+    
+    # DeepSeek Models
+    "deepseek-r1": "deepseek.r1-v1:0",
 }
 
 def get_bedrock_client(region_name: str = "us-east-1", profile_name: Optional[str] = None) -> boto3.client:
@@ -88,6 +109,10 @@ def get_anthropic_claude(
     model_kwargs = {
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "thinking": {
+            "type": "enabled",
+            "budget_tokens": 10000
+        },
         **kwargs
     }
     
@@ -138,6 +163,10 @@ def get_amazon_nova(
     model_kwargs = {
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "thinking": {
+            "type": "enabled",
+            "budget_tokens": 10000
+        },
         **kwargs
     }
     
@@ -186,6 +215,10 @@ def get_bedrock_model(
     model_kwargs = {
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "thinking": {
+            "type": "enabled",
+            "budget_tokens": 10000
+        },
         **kwargs
     }
     

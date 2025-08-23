@@ -4,25 +4,36 @@ This module provides easy access to Bedrock models without requiring the full de
 """
 
 import boto3
+from botocore.config import Config
 import streamlit as st
 from typing import Optional, Dict, Any, List
 from langchain_aws import ChatBedrock
 import json
 import os
 
-# Amazon Bedrock Model IDs (Updated with correct inference profiles)
+# Amazon Bedrock Model IDs (Updated with Claude 4 models and correct inference profiles)
 BEDROCK_MODELS = {
     # Amazon Titan Models (WORKING)
     "Titan Text G1 - Express": "amazon.titan-text-express-v1",
     "Titan Text G1 - Lite": "amazon.titan-text-lite-v1",
+    "Titan Text G1 - Premier": "amazon.titan-text-premier-v1:0",
     
-    # Anthropic Claude Models (WORKING - Legacy versions)
+    # Anthropic Claude 4 Models (LATEST - 2025) - Using Inference Profiles
+    "Claude Opus 4.1": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+    "Claude Opus 4": "us.anthropic.claude-opus-4-20250514-v1:0",
+    "Claude Sonnet 4": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+    
+    # Anthropic Claude 3.7 Models
+    "Claude 3.7 Sonnet": "anthropic.claude-3-7-sonnet-20250219-v1:0",
+    
+    # Anthropic Claude 3.5 Models (WORKING - Using Inference Profiles)
+    "Claude 3.5 Haiku": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
+    "Claude 3.5 Sonnet v2": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "Claude 3.5 Sonnet": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+    
+    # Anthropic Claude 3 Models (WORKING - Legacy versions)
     "Claude 3 Haiku": "anthropic.claude-3-haiku-20240307-v1:0",
     "Claude 3 Sonnet": "anthropic.claude-3-sonnet-20240229-v1:0",
-    
-    # Anthropic Claude Models (Using Inference Profiles - FIXED)
-    "Claude 3.5 Haiku": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
-    "Claude 3.5 Sonnet": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
     "Claude 3 Opus": "us.anthropic.claude-3-opus-20240229-v1:0",
     
     # Alternative inference profiles for different regions
@@ -30,24 +41,40 @@ BEDROCK_MODELS = {
     "Claude 3.5 Sonnet (EU)": "eu.anthropic.claude-3-5-sonnet-20241022-v2:0",
     
     # Amazon Nova Models (may require special access)
+    "Nova Premier": "amazon.nova-premier-v1:0",
     "Nova Pro": "amazon.nova-pro-v1:0",
     "Nova Lite": "amazon.nova-lite-v1:0",
     "Nova Micro": "amazon.nova-micro-v1:0",
     
     # Meta Llama Models
+    "Llama 4 Scout 17B": "meta.llama4-scout-17b-instruct-v1:0",
+    "Llama 4 Maverick 17B": "meta.llama4-maverick-17b-instruct-v1:0",
+    "Llama 3.3 70B": "meta.llama3-3-70b-instruct-v1:0",
     "Llama 3.2 90B": "meta.llama3-2-90b-instruct-v1:0",
     "Llama 3.2 11B": "meta.llama3-2-11b-instruct-v1:0",
     "Llama 3.2 3B": "meta.llama3-2-3b-instruct-v1:0",
     "Llama 3.2 1B": "meta.llama3-2-1b-instruct-v1:0",
+    
+    # DeepSeek Models
+    "DeepSeek R1": "deepseek.r1-v1:0",
 }
 
 # Model categories for UI organization (prioritizing working models)
 MODEL_CATEGORIES = {
-    "Amazon Titan (✅ Working)": [
-        "Titan Text G1 - Express", "Titan Text G1 - Lite"
+    "🚀 Claude 4 (Latest 2025)": [
+        "Claude Opus 4.1", "Claude Opus 4", "Claude Sonnet 4"
     ],
-    "Anthropic Claude (✅ Working)": [
-        "Claude 3 Haiku", "Claude 3 Sonnet", "Claude 3.5 Haiku", "Claude 3.5 Sonnet"
+    "⭐ Claude 3.7 (New)": [
+        "Claude 3.7 Sonnet"
+    ],
+    "✅ Claude 3.5 (Working)": [
+        "Claude 3.5 Sonnet v2", "Claude 3.5 Sonnet", "Claude 3.5 Haiku"
+    ],
+    "Amazon Titan (✅ Working)": [
+        "Titan Text G1 - Premier", "Titan Text G1 - Express", "Titan Text G1 - Lite"
+    ],
+    "Anthropic Claude 3 (✅ Working)": [
+        "Claude 3 Haiku", "Claude 3 Sonnet", "Claude 3 Opus"
     ],
     "Anthropic Claude (🌍 Regional)": [
         "Claude 3.5 Haiku (EU)", "Claude 3.5 Sonnet (EU)", "Claude 3 Opus"
@@ -144,7 +171,7 @@ MODEL_INFO = {
 @st.cache_resource
 def get_bedrock_client(region_name: str = "us-east-1") -> Optional[boto3.client]:
     """
-    Get a cached Bedrock client.
+    Get a cached Bedrock client with timeout configuration.
     
     Args:
         region_name: AWS region name
@@ -153,7 +180,13 @@ def get_bedrock_client(region_name: str = "us-east-1") -> Optional[boto3.client]
         boto3.client or None if failed
     """
     try:
-        return boto3.client("bedrock-runtime", region_name=region_name)
+        # Configure timeout settings
+        config = Config(
+            read_timeout=120,  # 2 minutes
+            connect_timeout=60,  # 1 minute
+            retries={'max_attempts': 3}
+        )
+        return boto3.client("bedrock-runtime", region_name=region_name, config=config)
     except Exception as e:
         st.error(f"Failed to create Bedrock client: {e}")
         return None
@@ -193,6 +226,7 @@ def create_bedrock_model(
             model_id=model_id,
             model_kwargs=model_kwargs,
             region_name=region_name,
+            client=get_bedrock_client(region_name)
         )
     except Exception as e:
         st.error(f"Failed to create model {model_name}: {e}")

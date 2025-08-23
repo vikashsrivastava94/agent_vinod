@@ -1,0 +1,12 @@
+{
+  "workspace_url": "https://nykaa-dwh.cloud.databricks.com/",
+  "access_token": "dkeabc9ce49b0ab23746d2a45ebba5588fee",
+  "default_cluster_id": "0803-102346-wfchiwau",
+  "dbfs_upload_path": "/FileStore/shared_uploads/agent_data/",
+  "execution_timeout": 300,
+  "poll_interval": 2,
+  "auto_start_cluster": true,
+  "preferred_cluster_size": "small",
+  "spark_version": "latest",
+  "node_type": "i3.xlarge"
+}

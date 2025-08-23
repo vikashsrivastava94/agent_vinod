@@ -20,6 +20,15 @@ def test_bedrock_models():
         # Amazon Titan (usually widely available)
         "Titan Text Express": "amazon.titan-text-express-v1",
         "Titan Text Lite": "amazon.titan-text-lite-v1",
+        "Titan Text Premier": "amazon.titan-text-premier-v1:0",
+        
+        # Claude 4 Models (Latest 2025)
+        "Claude Opus 4.1": "anthropic.claude-opus-4-1-20250805-v1:0",
+        "Claude Opus 4": "anthropic.claude-opus-4-20250514-v1:0",
+        "Claude Sonnet 4": "anthropic.claude-sonnet-4-20250514-v1:0",
+        
+        # Claude 3.7 Models
+        "Claude 3.7 Sonnet": "anthropic.claude-3-7-sonnet-20250219-v1:0",
         
         # Legacy Claude models
         "Claude 3 Haiku (Legacy)": "anthropic.claude-3-haiku-20240307-v1:0",
@@ -31,12 +40,21 @@ def test_bedrock_models():
         
         # Newer models with inference profiles
         "Claude 3.5 Haiku (Profile)": "us.anthropic.claude-3-5-haiku-20241022-v1:0",
-        "Claude 3.5 Sonnet (Profile)": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "Claude 3.5 Sonnet v2 (Profile)": "us.anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "Claude 3.5 Sonnet (Profile)": "anthropic.claude-3-5-sonnet-20240620-v1:0",
         
         # Nova models
+        "Nova Premier": "amazon.nova-premier-v1:0",
         "Nova Micro": "amazon.nova-micro-v1:0",
         "Nova Lite": "amazon.nova-lite-v1:0",
         "Nova Pro": "amazon.nova-pro-v1:0",
+        
+        # DeepSeek Models
+        "DeepSeek R1": "deepseek.r1-v1:0",
+        
+        # Meta Llama 4 Models
+        "Llama 4 Scout 17B": "meta.llama4-scout-17b-instruct-v1:0",
+        "Llama 4 Maverick 17B": "meta.llama4-maverick-17b-instruct-v1:0",
     }
     
     try:

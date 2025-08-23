@@ -285,18 +285,22 @@ def main():
         # Get available models (prioritize working models)
         try:
             available_models = list(BEDROCK_MODELS.keys())
-            # Set Titan Text Express as default (first in list)
-            if "Titan Text G1 - Express" in available_models:
-                # Move Titan to front
-                available_models.remove("Titan Text G1 - Express")
-                available_models.insert(0, "Titan Text G1 - Express")
+            # Set Claude 3.5 Sonnet as default (more reliable than Titan)
+            if "Claude 3.5 Sonnet v2" in available_models:
+                # Move Claude 3.5 Sonnet to front
+                available_models.remove("Claude 3.5 Sonnet v2")
+                available_models.insert(0, "Claude 3.5 Sonnet v2")
+            elif "Claude 3.5 Sonnet" in available_models:
+                # Fallback to original Claude 3.5 Sonnet
+                available_models.remove("Claude 3.5 Sonnet")
+                available_models.insert(0, "Claude 3.5 Sonnet")
         except:
             available_models = ["Titan Text G1 - Express", "Claude 3 Haiku"]  # Fallback to working models
         
         selected_model = st.selectbox(
             "Choose AI Model:",
             available_models,
-            index=0,  # Default to first model (Titan Text Express)
+            index=0,  # Default to first model (Claude 3.5 Sonnet)
             format_func=lambda x: format_model_display(x),
             help="Select the AI model for analysis. ✅ = Verified working with your credentials"
         )
