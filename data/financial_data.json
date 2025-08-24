@@ -1,0 +1,802 @@
+[
+  {
+    "company": "Company_1",
+    "revenue": 2127301.9,
+    "profit_margin": 0.085,
+    "employees": 9815,
+    "industry": "Retail",
+    "founded_year": 1990
+  },
+  {
+    "company": "Company_2",
+    "revenue": 1974430.63,
+    "profit_margin": 0.137,
+    "employees": 1193,
+    "industry": "Healthcare",
+    "founded_year": 1996
+  },
+  {
+    "company": "Company_3",
+    "revenue": 2263030.66,
+    "profit_margin": 0.185,
+    "employees": 7380,
+    "industry": "Manufacturing",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_4",
+    "revenue": 755417.05,
+    "profit_margin": 0.117,
+    "employees": 4801,
+    "industry": "Healthcare",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_5",
+    "revenue": 6523524.09,
+    "profit_margin": 0.151,
+    "employees": 5065,
+    "industry": "Manufacturing",
+    "founded_year": 2010
+  },
+  {
+    "company": "Company_6",
+    "revenue": 6006443.09,
+    "profit_margin": 0.182,
+    "employees": 7805,
+    "industry": "Manufacturing",
+    "founded_year": 1991
+  },
+  {
+    "company": "Company_7",
+    "revenue": 2693232.49,
+    "profit_margin": 0.151,
+    "employees": 1929,
+    "industry": "Retail",
+    "founded_year": 2007
+  },
+  {
+    "company": "Company_8",
+    "revenue": 3443262.14,
+    "profit_margin": 0.082,
+    "employees": 4359,
+    "industry": "Tech",
+    "founded_year": 2010
+  },
+  {
+    "company": "Company_9",
+    "revenue": 3408653.05,
+    "profit_margin": 0.114,
+    "employees": 9238,
+    "industry": "Tech",
+    "founded_year": 1998
+  },
+  {
+    "company": "Company_10",
+    "revenue": 2919743.62,
+    "profit_margin": 0.19,
+    "employees": 1152,
+    "industry": "Manufacturing",
+    "founded_year": 2008
+  },
+  {
+    "company": "Company_11",
+    "revenue": 1381985.28,
+    "profit_margin": 0.162,
+    "employees": 1639,
+    "industry": "Healthcare",
+    "founded_year": 2015
+  },
+  {
+    "company": "Company_12",
+    "revenue": 5197445.62,
+    "profit_margin": 0.177,
+    "employees": 567,
+    "industry": "Healthcare",
+    "founded_year": 2003
+  },
+  {
+    "company": "Company_13",
+    "revenue": 2093211.75,
+    "profit_margin": 0.175,
+    "employees": 9253,
+    "industry": "Manufacturing",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_14",
+    "revenue": 6285985.71,
+    "profit_margin": 0.138,
+    "employees": 1147,
+    "industry": "Manufacturing",
+    "founded_year": 1996
+  },
+  {
+    "company": "Company_15",
+    "revenue": 2478367.52,
+    "profit_margin": 0.116,
+    "employees": 2664,
+    "industry": "Manufacturing",
+    "founded_year": 2003
+  },
+  {
+    "company": "Company_16",
+    "revenue": 804222.07,
+    "profit_margin": 0.255,
+    "employees": 2073,
+    "industry": "Retail",
+    "founded_year": 2015
+  },
+  {
+    "company": "Company_17",
+    "revenue": 473308.31,
+    "profit_margin": 0.082,
+    "employees": 8619,
+    "industry": "Healthcare",
+    "founded_year": 2013
+  },
+  {
+    "company": "Company_18",
+    "revenue": 2472268.54,
+    "profit_margin": 0.15,
+    "employees": 4808,
+    "industry": "Tech",
+    "founded_year": 1997
+  },
+  {
+    "company": "Company_19",
+    "revenue": 1542236.83,
+    "profit_margin": 0.157,
+    "employees": 7488,
+    "industry": "Retail",
+    "founded_year": 2014
+  },
+  {
+    "company": "Company_20",
+    "revenue": 2081176.08,
+    "profit_margin": 0.102,
+    "employees": 5725,
+    "industry": "Finance",
+    "founded_year": 2008
+  },
+  {
+    "company": "Company_21",
+    "revenue": 9605177.34,
+    "profit_margin": 0.155,
+    "employees": 1318,
+    "industry": "Retail",
+    "founded_year": 1998
+  },
+  {
+    "company": "Company_22",
+    "revenue": 2598249.32,
+    "profit_margin": 0.094,
+    "employees": 4871,
+    "industry": "Tech",
+    "founded_year": 2014
+  },
+  {
+    "company": "Company_23",
+    "revenue": 3514059.33,
+    "profit_margin": 0.167,
+    "employees": 6166,
+    "industry": "Healthcare",
+    "founded_year": 2001
+  },
+  {
+    "company": "Company_24",
+    "revenue": 1873317.02,
+    "profit_margin": 0.152,
+    "employees": 2082,
+    "industry": "Tech",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_25",
+    "revenue": 9920622.64,
+    "profit_margin": 0.165,
+    "employees": 2695,
+    "industry": "Retail",
+    "founded_year": 2000
+  },
+  {
+    "company": "Company_26",
+    "revenue": 835590.56,
+    "profit_margin": 0.123,
+    "employees": 6031,
+    "industry": "Finance",
+    "founded_year": 2019
+  },
+  {
+    "company": "Company_27",
+    "revenue": 1170198.77,
+    "profit_margin": 0.222,
+    "employees": 2293,
+    "industry": "Retail",
+    "founded_year": 2017
+  },
+  {
+    "company": "Company_28",
+    "revenue": 2320685.75,
+    "profit_margin": 0.114,
+    "employees": 8544,
+    "industry": "Manufacturing",
+    "founded_year": 2012
+  },
+  {
+    "company": "Company_29",
+    "revenue": 5799014.68,
+    "profit_margin": 0.125,
+    "employees": 6237,
+    "industry": "Tech",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_30",
+    "revenue": 1020725.18,
+    "profit_margin": 0.132,
+    "employees": 2923,
+    "industry": "Manufacturing",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_31",
+    "revenue": 10002856.72,
+    "profit_margin": 0.082,
+    "employees": 8846,
+    "industry": "Finance",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_32",
+    "revenue": 2086495.41,
+    "profit_margin": 0.184,
+    "employees": 4840,
+    "industry": "Healthcare",
+    "founded_year": 1998
+  },
+  {
+    "company": "Company_33",
+    "revenue": 4807351.92,
+    "profit_margin": 0.157,
+    "employees": 2170,
+    "industry": "Manufacturing",
+    "founded_year": 1998
+  },
+  {
+    "company": "Company_34",
+    "revenue": 5313258.41,
+    "profit_margin": 0.23,
+    "employees": 2932,
+    "industry": "Tech",
+    "founded_year": 1993
+  },
+  {
+    "company": "Company_35",
+    "revenue": 691567.99,
+    "profit_margin": 0.183,
+    "employees": 8103,
+    "industry": "Manufacturing",
+    "founded_year": 2009
+  },
+  {
+    "company": "Company_36",
+    "revenue": 5486183.08,
+    "profit_margin": 0.106,
+    "employees": 6405,
+    "industry": "Manufacturing",
+    "founded_year": 1996
+  },
+  {
+    "company": "Company_37",
+    "revenue": 818342.93,
+    "profit_margin": 0.113,
+    "employees": 6354,
+    "industry": "Tech",
+    "founded_year": 2013
+  },
+  {
+    "company": "Company_38",
+    "revenue": 7280440.65,
+    "profit_margin": 0.253,
+    "employees": 2949,
+    "industry": "Healthcare",
+    "founded_year": 2001
+  },
+  {
+    "company": "Company_39",
+    "revenue": 3729167.92,
+    "profit_margin": 0.249,
+    "employees": 7084,
+    "industry": "Tech",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_40",
+    "revenue": 1799772.47,
+    "profit_margin": 0.095,
+    "employees": 7008,
+    "industry": "Retail",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_41",
+    "revenue": 1910345.93,
+    "profit_margin": 0.212,
+    "employees": 9283,
+    "industry": "Manufacturing",
+    "founded_year": 2007
+  },
+  {
+    "company": "Company_42",
+    "revenue": 19179207.81,
+    "profit_margin": 0.16,
+    "employees": 7298,
+    "industry": "Finance",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_43",
+    "revenue": 908054.07,
+    "profit_margin": 0.099,
+    "employees": 7709,
+    "industry": "Tech",
+    "founded_year": 2016
+  },
+  {
+    "company": "Company_44",
+    "revenue": 4485579.99,
+    "profit_margin": 0.127,
+    "employees": 8065,
+    "industry": "Tech",
+    "founded_year": 2014
+  },
+  {
+    "company": "Company_45",
+    "revenue": 6217685.76,
+    "profit_margin": 0.162,
+    "employees": 6052,
+    "industry": "Healthcare",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_46",
+    "revenue": 929107.84,
+    "profit_margin": 0.194,
+    "employees": 7740,
+    "industry": "Retail",
+    "founded_year": 2012
+  },
+  {
+    "company": "Company_47",
+    "revenue": 1276082.6,
+    "profit_margin": 0.154,
+    "employees": 740,
+    "industry": "Tech",
+    "founded_year": 1991
+  },
+  {
+    "company": "Company_48",
+    "revenue": 1227757.35,
+    "profit_margin": 0.158,
+    "employees": 1296,
+    "industry": "Manufacturing",
+    "founded_year": 1996
+  },
+  {
+    "company": "Company_49",
+    "revenue": 12165017.61,
+    "profit_margin": 0.103,
+    "employees": 767,
+    "industry": "Healthcare",
+    "founded_year": 1998
+  },
+  {
+    "company": "Company_50",
+    "revenue": 3328160.65,
+    "profit_margin": 0.129,
+    "employees": 3545,
+    "industry": "Tech",
+    "founded_year": 2011
+  },
+  {
+    "company": "Company_51",
+    "revenue": 1410573.64,
+    "profit_margin": 0.184,
+    "employees": 7079,
+    "industry": "Manufacturing",
+    "founded_year": 2011
+  },
+  {
+    "company": "Company_52",
+    "revenue": 533373.8,
+    "profit_margin": 0.068,
+    "employees": 7999,
+    "industry": "Finance",
+    "founded_year": 2010
+  },
+  {
+    "company": "Company_53",
+    "revenue": 5839016.27,
+    "profit_margin": 0.155,
+    "employees": 4139,
+    "industry": "Finance",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_54",
+    "revenue": 1863178.21,
+    "profit_margin": 0.153,
+    "employees": 8663,
+    "industry": "Tech",
+    "founded_year": 2010
+  },
+  {
+    "company": "Company_55",
+    "revenue": 2212406.2,
+    "profit_margin": 0.176,
+    "employees": 7751,
+    "industry": "Healthcare",
+    "founded_year": 1996
+  },
+  {
+    "company": "Company_56",
+    "revenue": 7833910.22,
+    "profit_margin": 0.195,
+    "employees": 3919,
+    "industry": "Finance",
+    "founded_year": 2011
+  },
+  {
+    "company": "Company_57",
+    "revenue": 1979847.89,
+    "profit_margin": 0.15,
+    "employees": 4882,
+    "industry": "Finance",
+    "founded_year": 2006
+  },
+  {
+    "company": "Company_58",
+    "revenue": 2044373.28,
+    "profit_margin": 0.227,
+    "employees": 3452,
+    "industry": "Finance",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_59",
+    "revenue": 1776271.49,
+    "profit_margin": 0.152,
+    "employees": 9602,
+    "industry": "Manufacturing",
+    "founded_year": 2012
+  },
+  {
+    "company": "Company_60",
+    "revenue": 7201917.2,
+    "profit_margin": 0.183,
+    "employees": 7404,
+    "industry": "Tech",
+    "founded_year": 2004
+  },
+  {
+    "company": "Company_61",
+    "revenue": 1390962.54,
+    "profit_margin": 0.13,
+    "employees": 982,
+    "industry": "Manufacturing",
+    "founded_year": 2017
+  },
+  {
+    "company": "Company_62",
+    "revenue": 5655091.94,
+    "profit_margin": 0.083,
+    "employees": 4745,
+    "industry": "Retail",
+    "founded_year": 2007
+  },
+  {
+    "company": "Company_63",
+    "revenue": 4070004.58,
+    "profit_margin": 0.107,
+    "employees": 2417,
+    "industry": "Manufacturing",
+    "founded_year": 2014
+  },
+  {
+    "company": "Company_64",
+    "revenue": 7756275.19,
+    "profit_margin": 0.145,
+    "employees": 1929,
+    "industry": "Retail",
+    "founded_year": 1991
+  },
+  {
+    "company": "Company_65",
+    "revenue": 12924189.49,
+    "profit_margin": 0.168,
+    "employees": 3891,
+    "industry": "Finance",
+    "founded_year": 2013
+  },
+  {
+    "company": "Company_66",
+    "revenue": 4476914.28,
+    "profit_margin": 0.132,
+    "employees": 2638,
+    "industry": "Tech",
+    "founded_year": 2002
+  },
+  {
+    "company": "Company_67",
+    "revenue": 8086946.31,
+    "profit_margin": 0.098,
+    "employees": 3349,
+    "industry": "Healthcare",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_68",
+    "revenue": 2462895.17,
+    "profit_margin": 0.049,
+    "employees": 6215,
+    "industry": "Retail",
+    "founded_year": 2008
+  },
+  {
+    "company": "Company_69",
+    "revenue": 6736695.18,
+    "profit_margin": 0.253,
+    "employees": 7480,
+    "industry": "Finance",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_70",
+    "revenue": 26370222.24,
+    "profit_margin": 0.129,
+    "employees": 6070,
+    "industry": "Tech",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_71",
+    "revenue": 2987038.02,
+    "profit_margin": 0.175,
+    "employees": 3524,
+    "industry": "Finance",
+    "founded_year": 2013
+  },
+  {
+    "company": "Company_72",
+    "revenue": 22288024.76,
+    "profit_margin": 0.168,
+    "employees": 8631,
+    "industry": "Retail",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_73",
+    "revenue": 4330659.91,
+    "profit_margin": 0.224,
+    "employees": 5283,
+    "industry": "Finance",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_74",
+    "revenue": 34879658.42,
+    "profit_margin": 0.131,
+    "employees": 2259,
+    "industry": "Finance",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_75",
+    "revenue": 3315121.95,
+    "profit_margin": 0.178,
+    "employees": 9100,
+    "industry": "Tech",
+    "founded_year": 1994
+  },
+  {
+    "company": "Company_76",
+    "revenue": 9886793.4,
+    "profit_margin": 0.036,
+    "employees": 6010,
+    "industry": "Finance",
+    "founded_year": 2001
+  },
+  {
+    "company": "Company_77",
+    "revenue": 10021696.2,
+    "profit_margin": 0.174,
+    "employees": 1101,
+    "industry": "Manufacturing",
+    "founded_year": 2001
+  },
+  {
+    "company": "Company_78",
+    "revenue": 16840611.58,
+    "profit_margin": 0.204,
+    "employees": 9387,
+    "industry": "Tech",
+    "founded_year": 1995
+  },
+  {
+    "company": "Company_79",
+    "revenue": 11547356.75,
+    "profit_margin": 0.182,
+    "employees": 7217,
+    "industry": "Tech",
+    "founded_year": 2017
+  },
+  {
+    "company": "Company_80",
+    "revenue": 542102.23,
+    "profit_margin": 0.149,
+    "employees": 9553,
+    "industry": "Tech",
+    "founded_year": 2002
+  },
+  {
+    "company": "Company_81",
+    "revenue": 1206329.75,
+    "profit_margin": 0.103,
+    "employees": 1934,
+    "industry": "Retail",
+    "founded_year": 2019
+  },
+  {
+    "company": "Company_82",
+    "revenue": 2708477.22,
+    "profit_margin": 0.132,
+    "employees": 8204,
+    "industry": "Manufacturing",
+    "founded_year": 2015
+  },
+  {
+    "company": "Company_83",
+    "revenue": 6422366.42,
+    "profit_margin": 0.157,
+    "employees": 6038,
+    "industry": "Healthcare",
+    "founded_year": 1990
+  },
+  {
+    "company": "Company_84",
+    "revenue": 2069811.67,
+    "profit_margin": 0.129,
+    "employees": 675,
+    "industry": "Tech",
+    "founded_year": 2013
+  },
+  {
+    "company": "Company_85",
+    "revenue": 9404745.04,
+    "profit_margin": 0.198,
+    "employees": 4732,
+    "industry": "Manufacturing",
+    "founded_year": 1994
+  },
+  {
+    "company": "Company_86",
+    "revenue": 2912314.05,
+    "profit_margin": 0.213,
+    "employees": 4040,
+    "industry": "Retail",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_87",
+    "revenue": 5059268.96,
+    "profit_margin": 0.17,
+    "employees": 3733,
+    "industry": "Retail",
+    "founded_year": 2005
+  },
+  {
+    "company": "Company_88",
+    "revenue": 6710396.96,
+    "profit_margin": 0.241,
+    "employees": 2408,
+    "industry": "Retail",
+    "founded_year": 2003
+  },
+  {
+    "company": "Company_89",
+    "revenue": 3384871.79,
+    "profit_margin": 0.204,
+    "employees": 2558,
+    "industry": "Finance",
+    "founded_year": 1992
+  },
+  {
+    "company": "Company_90",
+    "revenue": 9059670.12,
+    "profit_margin": 0.183,
+    "employees": 959,
+    "industry": "Manufacturing",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_91",
+    "revenue": 2362202.93,
+    "profit_margin": 0.147,
+    "employees": 9849,
+    "industry": "Healthcare",
+    "founded_year": 2008
+  },
+  {
+    "company": "Company_92",
+    "revenue": 7068174.54,
+    "profit_margin": 0.116,
+    "employees": 8629,
+    "industry": "Finance",
+    "founded_year": 1992
+  },
+  {
+    "company": "Company_93",
+    "revenue": 696409.01,
+    "profit_margin": 0.11,
+    "employees": 7085,
+    "industry": "Healthcare",
+    "founded_year": 2008
+  },
+  {
+    "company": "Company_94",
+    "revenue": 114446397.76,
+    "profit_margin": 0.162,
+    "employees": 740,
+    "industry": "Tech",
+    "founded_year": 2014
+  },
+  {
+    "company": "Company_95",
+    "revenue": 1138583.55,
+    "profit_margin": 0.147,
+    "employees": 6309,
+    "industry": "Healthcare",
+    "founded_year": 1999
+  },
+  {
+    "company": "Company_96",
+    "revenue": 2066377.98,
+    "profit_margin": 0.17,
+    "employees": 4893,
+    "industry": "Healthcare",
+    "founded_year": 2017
+  },
+  {
+    "company": "Company_97",
+    "revenue": 2596694.83,
+    "profit_margin": 0.1,
+    "employees": 891,
+    "industry": "Manufacturing",
+    "founded_year": 2011
+  },
+  {
+    "company": "Company_98",
+    "revenue": 9580319.89,
+    "profit_margin": 0.202,
+    "employees": 168,
+    "industry": "Retail",
+    "founded_year": 2018
+  },
+  {
+    "company": "Company_99",
+    "revenue": 815354.27,
+    "profit_margin": 0.139,
+    "employees": 7524,
+    "industry": "Retail",
+    "founded_year": 2017
+  },
+  {
+    "company": "Company_100",
+    "revenue": 6251337.77,
+    "profit_margin": 0.169,
+    "employees": 6584,
+    "industry": "Healthcare",
+    "founded_year": 2015
+  }
+]

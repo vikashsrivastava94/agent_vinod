@@ -1,0 +1,363 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Send, Code, Database, Loader2, MessageSquare, Plus, Play } from 'lucide-react';
+import toast from 'react-hot-toast';
+import MessageBubble from './MessageBubble';
+import ImprovedFileUpload from './ImprovedFileUpload';
+import apiService from '../services/api';
+import { ChatSession, ChatMessage } from '../types';
+
+interface ImprovedChatInterfaceProps {
+  session: ChatSession | null;
+  onUpdateSession: (session: ChatSession) => void;
+}
+
+const ImprovedChatInterface: React.FC<ImprovedChatInterfaceProps> = ({
+  session,
+  onUpdateSession
+}) => {
+  const [message, setMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<string[]>([]);
+  const [showAddMenu, setShowAddMenu] = useState(false);
+  const [showCodeEditor, setShowCodeEditor] = useState(false);
+  const [showDataSelector, setShowDataSelector] = useState(false);
+  const [showFileUpload, setShowFileUpload] = useState(false);
+  const [customCode, setCustomCode] = useState('');
+  const [selectedDataSource, setSelectedDataSource] = useState('');
+  
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [session?.messages]);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = textareaRef.current.scrollHeight + 'px';
+    }
+  }, [message]);
+
+  const handleSendMessage = async () => {
+    console.log('DEBUG: handleSendMessage called, uploadedFiles:', uploadedFiles);
+    if (!message.trim() || !session || isLoading) return;
+
+    let fullMessage = message.trim();
+    
+    // Add context from custom code
+    if (showCodeEditor && customCode.trim()) {
+      fullMessage += `\n\n**Custom Code to Execute:**\n\`\`\`python\n${customCode.trim()}\n\`\`\``;
+    }
+    
+    // Add context from data source
+    if (showDataSelector && selectedDataSource) {
+      fullMessage += `\n\n**Data Source:** ${selectedDataSource}`;
+    }
+
+    setIsLoading(true);
+    setMessage('');
+    setCustomCode('');
+    setSelectedDataSource('');
+
+    try {
+      console.log('DEBUG: Sending message with files:', uploadedFiles);
+      
+      const response = await apiService.sendMessage({
+        session_id: session.session_id,
+        message: fullMessage,
+        files: uploadedFiles.length > 0 ? uploadedFiles : undefined
+      });
+
+      console.log('DEBUG: Message sent successfully:', response);
+
+      // Update session with new messages
+      const updatedSession: ChatSession = {
+        ...session,
+        messages: [
+          ...session.messages,
+          {
+            role: 'user',
+            content: fullMessage,
+            timestamp: new Date().toISOString()
+          },
+          response.message
+        ],
+        updated_at: new Date().toISOString()
+      };
+
+      onUpdateSession(updatedSession);
+      setShowCodeEditor(false);
+      setShowDataSelector(false);
+      setShowFileUpload(false);
+
+    } catch (error: any) {
+      console.error('Failed to send message:', error);
+      toast.error('Failed to send message: ' + (error.message || 'Unknown error'));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  const handleFilesUploaded = (filenames: string[]) => {
+    console.log('DEBUG: Files uploaded:', filenames);
+    setUploadedFiles(filenames);
+  };
+
+  const handleRemoveFile = (filename: string) => {
+    console.log('DEBUG: Removing file:', filename);
+    setUploadedFiles(prev => prev.filter(f => f !== filename));
+  };
+
+  if (!session) {
+    return (
+      <div className="flex-1 flex items-center justify-center bg-gray-50">
+        <div className="text-center max-w-md mx-auto p-8">
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <MessageSquare className="w-8 h-8 text-white" />
+          </div>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">Start Your Advanced Analysis</h3>
+          <p className="text-gray-600 mb-4">
+            Upload data, add custom code, or connect to your data sources to begin comprehensive EDA.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 text-sm">
+            <span className="bg-gray-100 px-3 py-1 rounded-full">📊 Comprehensive EDA</span>
+            <span className="bg-gray-100 px-3 py-1 rounded-full">🐍 Python Execution</span>
+            <span className="bg-gray-100 px-3 py-1 rounded-full">📈 Real Visualizations</span>
+            <span className="bg-gray-100 px-3 py-1 rounded-full">🔍 Deep Insights</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 flex flex-col bg-white relative">
+      {/* Messages Area */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        {session.messages.length === 0 ? (
+          <div className="text-center py-12">
+            <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <MessageSquare className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Ready for Advanced EDA</h3>
+            <p className="text-gray-600 mb-6">
+              Upload your data files and start asking questions for comprehensive analysis.
+            </p>
+            
+            {/* Quick File Upload */}
+            <div className="max-w-md mx-auto">
+              <ImprovedFileUpload
+                onFilesUploaded={handleFilesUploaded}
+                uploadedFiles={uploadedFiles}
+                onRemoveFile={handleRemoveFile}
+                maxFiles={5}
+              />
+            </div>
+          </div>
+        ) : (
+          session.messages.map((msg, index) => (
+            <MessageBubble key={index} message={msg} />
+          ))
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input Area */}
+      <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 chat-input-shadow">
+        
+        {/* Context Areas */}
+        {(uploadedFiles.length > 0 || showCodeEditor || showDataSelector || showFileUpload) && (
+          <div className="border-b border-gray-100 p-4 space-y-3">
+            
+            {/* File Upload Area */}
+            {showFileUpload && (
+              <div>
+                <div className="text-xs font-medium text-gray-500 mb-2">File Upload:</div>
+                <ImprovedFileUpload
+                  onFilesUploaded={handleFilesUploaded}
+                  uploadedFiles={uploadedFiles}
+                  onRemoveFile={handleRemoveFile}
+                  maxFiles={10}
+                />
+              </div>
+            )}
+
+            {/* Uploaded Files Display */}
+            {uploadedFiles.length > 0 && !showFileUpload && (
+              <div>
+                <div className="text-xs font-medium text-gray-500 mb-2">
+                  Files Ready for Analysis ({uploadedFiles.length}):
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {uploadedFiles.map((filename, index) => (
+                    <div key={index} className="flex items-center space-x-2 bg-green-50 px-3 py-1 rounded-full text-sm border border-green-200">
+                      <span className="text-green-700">{filename}</span>
+                      <button
+                        onClick={() => handleRemoveFile(filename)}
+                        className="text-green-600 hover:text-red-600 transition-colors"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {/* Custom Code Editor */}
+            {showCodeEditor && (
+              <div>
+                <div className="text-xs font-medium text-gray-500 mb-2">Custom Python Code:</div>
+                <textarea
+                  value={customCode}
+                  onChange={(e) => setCustomCode(e.target.value)}
+                  placeholder="Enter Python code to execute..."
+                  className="w-full p-3 border border-gray-200 rounded-lg text-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  rows={4}
+                />
+              </div>
+            )}
+            
+            {/* Data Source Selector */}
+            {showDataSelector && (
+              <div>
+                <div className="text-xs font-medium text-gray-500 mb-2">Data Source:</div>
+                <select
+                  value={selectedDataSource}
+                  onChange={(e) => setSelectedDataSource(e.target.value)}
+                  className="w-full p-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select a data source...</option>
+                  <option value="database">Database Connection</option>
+                  <option value="api">API Endpoint</option>
+                  <option value="cloud">Cloud Storage</option>
+                </select>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Add Menu */}
+        {showAddMenu && (
+          <div className="absolute bottom-full left-4 mb-2 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-10">
+            <div className="px-4 py-2 text-xs font-medium text-gray-500 border-b border-gray-100">
+              Add to Analysis
+            </div>
+            <div className="py-1">
+              <button
+                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50 flex items-center space-x-2"
+                onClick={() => {
+                  setShowFileUpload(!showFileUpload);
+                  setShowAddMenu(false);
+                }}
+              >
+                <Database className="w-4 h-4" />
+                <span>Upload Files</span>
+              </button>
+              <button
+                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50 flex items-center space-x-2"
+                onClick={() => {
+                  setShowCodeEditor(!showCodeEditor);
+                  setShowAddMenu(false);
+                }}
+              >
+                <Code className="w-4 h-4" />
+                <span>Custom Code</span>
+              </button>
+              <button
+                className="w-full px-4 py-2 text-left text-sm hover:bg-gray-50 flex items-center space-x-2"
+                onClick={() => {
+                  setShowDataSelector(!showDataSelector);
+                  setShowAddMenu(false);
+                }}
+              >
+                <Database className="w-4 h-4" />
+                <span>Data Source</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Main Input */}
+        <div className="p-4">
+          <div className="flex items-end space-x-3">
+            {/* Add Button */}
+            <button
+              onClick={() => setShowAddMenu(!showAddMenu)}
+              className="flex-shrink-0 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors"
+              title="Add files, code, or data sources"
+            >
+              <Plus className="w-5 h-5 text-gray-600" />
+            </button>
+
+            {/* Message Input */}
+            <div className="flex-1 relative">
+              <textarea
+                ref={textareaRef}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Ask me to analyze your data, create visualizations, or run custom code..."
+                className="w-full p-3 pr-12 border border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 max-h-32"
+                rows={1}
+                disabled={isLoading}
+              />
+            </div>
+
+            {/* Send Button */}
+            <button
+              onClick={handleSendMessage}
+              disabled={!message.trim() || isLoading}
+              className="flex-shrink-0 w-10 h-10 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 rounded-lg flex items-center justify-center transition-colors"
+              title="Send message"
+            >
+              {isLoading ? (
+                <Loader2 className="w-5 h-5 text-white animate-spin" />
+              ) : (
+                <Send className="w-5 h-5 text-white" />
+              )}
+            </button>
+          </div>
+
+          {/* Quick Actions */}
+          {uploadedFiles.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                onClick={() => setMessage("Please provide a comprehensive analysis of the uploaded data including statistics, missing values, and insights.")}
+                className="px-3 py-1 bg-blue-50 text-blue-700 text-sm rounded-full hover:bg-blue-100 transition-colors"
+              >
+                📊 Full Analysis
+              </button>
+              <button
+                onClick={() => setMessage("Create visualizations for the key relationships in this data.")}
+                className="px-3 py-1 bg-green-50 text-green-700 text-sm rounded-full hover:bg-green-100 transition-colors"
+              >
+                📈 Visualizations
+              </button>
+              <button
+                onClick={() => setMessage("Check for missing values, outliers, and data quality issues.")}
+                className="px-3 py-1 bg-yellow-50 text-yellow-700 text-sm rounded-full hover:bg-yellow-100 transition-colors"
+              >
+                🔍 Data Quality
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ImprovedChatInterface;

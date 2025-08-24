@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>EDA Agent API Test</h1>
+    <div id="results"></div>
+    
+    <script>
+        async function testAPI() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<p>Testing API...</p>';
+            
+            try {
+                // Test health endpoint
+                const healthResponse = await fetch('http://localhost:8000/health');
+                const healthData = await healthResponse.json();
+                results.innerHTML += `<p>✅ Health: ${healthData.status}</p>`;
+                
+                // Test models endpoint
+                const modelsResponse = await fetch('http://localhost:8000/models');
+                const modelsData = await modelsResponse.json();
+                results.innerHTML += `<p>✅ Models: ${modelsData.models.length} available</p>`;
+                
+                // Test sessions endpoint
+                const sessionsResponse = await fetch('http://localhost:8000/sessions');
+                const sessionsData = await sessionsResponse.json();
+                results.innerHTML += `<p>✅ Sessions: ${sessionsData.sessions.length} sessions</p>`;
+                
+                // Test create session
+                const createResponse = await fetch('http://localhost:8000/sessions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model_name: 'anthropic.claude-3-haiku-20240307-v1:0',
+                        temperature: 0.7,
+                        max_tokens: 2000,
+                        top_p: 0.9
+                    })
+                });
+                const createData = await createResponse.json();
+                results.innerHTML += `<p>✅ Create Session: ${createData.session_id}</p>`;
+                
+            } catch (error) {
+                results.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Run test when page loads
+        testAPI();
+    </script>
+</body>
+</html>
